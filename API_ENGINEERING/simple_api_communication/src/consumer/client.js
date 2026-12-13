@@ -1,6 +1,16 @@
 async function getStudents(){
-    const response=await fetch("http://localhost:3000/get");
+    try{
+        
+    
+    const response=await fetch("http://localhost:3000/gets");
+    if(!response.ok){
+        throw new Error(`error occured${response.status}`);
+        
+    }
     const student=await response.json();
     console.log(student);
+    }catch(error){
+        console.error('request erroe',error.messeg)
+    }
 }
 getStudents()
