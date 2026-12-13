@@ -15,9 +15,11 @@ const student =[
     course:"information and technology"
 }
 ]
-app.get("/get",(req,res)=>{
+app.get("/students",(req,res)=>{
     res.status(200).json({
-        students:student
+        success:true,
+        count:student.length,
+        data:student
     })
     console.log("new messeg arrived")
 })

@@ -2,7 +2,7 @@ async function getStudents(){
     try{
         
     
-    const response=await fetch("http://localhost:3000/gets");
+    const response=await fetch("http://localhost:3000/students");
     if(!response.ok){
         throw new Error(`error occured${response.status}`);
         
