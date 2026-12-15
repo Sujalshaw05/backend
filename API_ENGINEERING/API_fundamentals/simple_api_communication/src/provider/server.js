@@ -64,6 +64,7 @@ app.post("/api/student",(req,res)=>{
     })
 
 })
+// here we are handling the unknown endpoints
 app.use((req,res)=>{
     console.log("404 MIDDLEWARE HIT");
     console.log("Method:", req.method);
