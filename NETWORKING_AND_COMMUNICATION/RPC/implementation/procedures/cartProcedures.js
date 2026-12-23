@@ -7,9 +7,9 @@ function calculateCartTotal(params){
     let total=0;
     for (const item of items ){
         if(typeof item.price!=="number"||typeof item.quantity!=="number"||
-            item.price<0||item.quentity<=0
+            !item.price<0||!item.quantity<=0
         ){
-            total+=item.price*item.quentity
+            total+=item.price*item.quantity
         }
     }
     return {total};
