@@ -119,6 +119,23 @@ app.patch("/api/tasks/:id",(req,res)=>{
         task: task
     });
 })
+app.delete("/api/tasks/:id",(req,res)=>{
+    const id = Number(req.params.id);
+    const taskIndex=tasks.findIndex(task=>task.id===id);
+    if(taskIndex===-1){
+        return res.status(400).json({
+            success: false,
+            message: "Task not found"
+        })
+         
+    }
+    const deletedTask = tasks.splice(taskIndex, 1);
+          res.status(200).json({
+        success: true,
+        message: "Task deleted successfully",
+        task: deletedTask[0]
+    });
+})
 app.listen(port,()=>{
     console.log("app is listning at port 3000")
 })
