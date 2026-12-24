@@ -60,6 +60,65 @@ app.post("/api/users",(req,res)=>{
         data: user
     });
 })
+app.put("/api/products/:id",(req,res)=>{
+    const id = Number(req.params.id);
+    const productInd=products.findIndex(prod=>prod.id===id)
+    if(productInd===-1){
+        return res.status(400).json({
+            message: "Product not found"
+        })
+    }
+    const {name,price}=req.body;
+    if(!name||typeof name !=="number"||price<=0){
+        return res.status(400).json({
+            message: "Valid name and price are required"
+        });
+    }
+    products[productInd]={
+        id,
+        name,
+        price
+    }
+    res.json(products[productInd])
+})
+app.patch("api/products/:id",(req,res)=>{
+    const id = Number(req.params.id)
+    const product = products.find(prod=>prod.id===id);
+    if(!product){
+        return  res.status(404).json({
+            message: "Product not found"
+        });
+    }
+    const {name,price}=req.body;
+    if(name!==undefined){
+        if(typeof name!=="string"||name.trim()){
+            return  res.status(400).json({
+                message: "Invalid name"
+            });
+        }
+        product.name=name
+    }
+        if(price!==undefined){
+        if(typeof name!=="number"||price<=0){
+            return  res.status(400).json({
+                message: "Invalid price"
+            });
+        }
+        product.price=price
+    }
+    res.json(product)
+})
+app.delete("/api/products/:id",(req,res)=>{
+    const id = Number(req.params.id);
+    const product =products.find(prod=>prod.id===id)
+    if(!product){
+        return res.status(404).json({
+            message: "Product not found"
+        });
+    }
+    products=products.filter(prod=>prod.id!==id);
+    res.json(product)
+})
 app.listen(3000,()=>{
     console.log("server is running")
 })
