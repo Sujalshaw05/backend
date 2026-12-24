@@ -17,7 +17,7 @@ app.get("/api/products",(req,res)=>{
 })
 app.get("/api/products/:id",(req,res)=>{
     const id = Number(req.params.id);
-    const product=products.find(prod=prod.id===id);
+    const product=products.find(prod=>prod.id===id);
     if(!product){
         return res.status(400).json({
                       success: false,
@@ -114,6 +114,21 @@ app.delete("/api/products/:id",(req,res)=>{
     }
     products=products.filter(prod=>prod.id!==id);
     res.json(product)
+})
+app.get("/api/products",(req,res)=>{
+    let results=[...products];
+    if(category){
+        results=results.filter(prod=>prod.category===category);
+    }
+    if(req.query.minPrice){
+        results=results.filter(p=>p.price>=Number(req.query.minPrice))
+    }
+    if(req.query.sortby==="price"){
+        results.sort((a,b)=>{
+            req.query.order==="desc"?b.price-a.price:a.price-b.price
+        })
+    }
+    res.json(results)
 })
 app.listen(3000,()=>{
     console.log("server is running")
