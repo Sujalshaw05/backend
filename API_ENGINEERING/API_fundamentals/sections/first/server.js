@@ -1,6 +1,7 @@
 const express = require("express");
 const app = express();
 
+const users=[]
 const products = [
     { id: 1, name: "Laptop", price: 50000 },
     { id: 2, name: "Mobile", price: 20000 }
@@ -39,6 +40,25 @@ app.post("/api/product",(req,res)=>{
         price: req.body.price
     }
     products.push(product)
+})
+app.post("/api/users",(req,res)=>{
+    const {name,email,password}=req.body;
+    if(!name||!email||!password){
+        return res.status(200).json({
+             success: false,
+            message: "All fields are required"
+        })
+    }
+    const user={
+        name:name,
+        email:email,
+        password:password
+    }
+    users.push(user);
+        res.status(201).json({
+        success: true,
+        data: user
+    });
 })
 app.listen(3000,()=>{
     console.log("server is running")
