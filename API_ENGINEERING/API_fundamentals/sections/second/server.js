@@ -26,6 +26,7 @@ app.get("/users/:id", (req, res) => {
             message: "User not found"
         });
     }
+    res.set("Cache-Control","public, max-age=60")
 
     res.json(user);
 });
@@ -50,7 +51,18 @@ app.delete("/users/:id", (req, res) => {
 
     res.status(204).send();
 });
-
+app.get("/profile",(req,res)=>{
+    const token=req.header.authorization;
+    if(!token){
+        return res.status(401).json({
+            message: "Authentication required"
+        });
+    }
+    res.json({
+            message: "Profile accessed",
+        tokenReceived: true
+    })
+})
 app.listen(3000, () => {
     console.log("Server running on port 3000");
 });
